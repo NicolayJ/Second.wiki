@@ -1,3 +1,5 @@
+# ProyectoIntegrador_PFR
+Repositorio del proyecto integrador - Programación funcional y reactica
 # Dataset Analysis
 
 ## Tablas de datos
@@ -37,16 +39,7 @@
 
 ## Análisis de columnas numéricas
 
-**Estadísticas básicas**:
 
-| Columna       | Mínimo | Máximo        | Promedio      | Mediana | Desviación Estándar |
-|---------------|--------|---------------|---------------|---------|----------------------|
-| budget        | 0.00   | 130,000,000.00 | 3,624,897.96  | 0.00    | 18,911,852.46       |
-| popularity    | 0.00   | 26.88         | 2.41          | 0.57    | 5.05                |
-| revenue       | 0.00   | 847,423,452.00 | 16,794,864.01 | 0.00    | 101,144,172.41      |
-| runtime       | 0.00   | 360.00        | 99.13         | 98.00   | 44.16               |
-| vote_average  | 0.00   | 9.50          | 5.43          | 6.00    | 2.40                |
-| vote_count    | 0.00   | 6,656.00      | 260.37        | 4.00    | 1,045.22            |
 
 ---
 
@@ -73,7 +66,7 @@
    val json = Json.parse(jsonString)
 
    val name = (json \ "name").as[String]
-   println(name) // "Inception"
+   println(name) 
    ```
 3. **Uso práctico en este dataset**:
    - Parsear columnas como `genres` o `ratings` para extraer información relevante (por ejemplo, géneros principales o puntuaciones promedio).

@@ -1,6 +1,5 @@
 # ProyectoIntegrador_PFR
 Repositorio del proyecto integrador - Programación funcional y reactica
-# Dataset Analysis
 
 ## Tablas de datos
 
@@ -57,17 +56,70 @@ Repositorio del proyecto integrador - Programación funcional y reactica
 
 **Play-JSON en Scala**:
 
-1. **Introducción**: Play-JSON es una biblioteca para manejar estructuras JSON en Scala.
-2. **Ejemplo básico**:
-   ```scala
-   import play.api.libs.json._
+## Trabajo con JSON
 
-   val jsonString = """{"name": "Inception", "year": 2010}"""
-   val json = Json.parse(jsonString)
+### **Play-JSON en Scala**
 
-   val name = (json \ "name").as[String]
-   println(name) 
-   ```
-3. **Uso práctico en este dataset**:
-   - Parsear columnas como `genres` o `ratings` para extraer información relevante (por ejemplo, géneros principales o puntuaciones promedio).
+#### Ejemplo práctico:
 
+El siguiente código muestra cómo manejar un JSON pequeño con Play-JSON en Scala.
+
+```scala
+import play.api.libs.json._
+
+// Clase sencilla para representar los datos del JSON
+case class Marker(latitude: Double, longitude: Double, city: String, description: String)
+
+object Marker {
+  // Definir cómo se convierte el JSON en objetos Marker
+  implicit val markerFormat: Format[Marker] = Json.format[Marker]
+}
+
+object SimpleJsonExample {
+  def main(args: Array[String]): Unit = {
+    // JSON de ejemplo
+    val jsonString: String =
+      """
+      {
+        "marcadores": [
+          {
+            "latitude": 40.416875,
+            "longitude": -3.703308,
+            "city": "Madrid",
+            "description": "Puerta del Sol"
+          },
+          {
+            "latitude": 40.417438,
+            "longitude": -3.693363,
+            "city": "Madrid",
+            "description": "Paseo del Prado"
+          },
+          {
+            "latitude": 40.407015,
+            "longitude": -3.691163,
+            "city": "Madrid",
+            "description": "Estación de Atocha"
+          }
+        ]
+      }
+      """
+
+    // Parsear el JSON
+    val json = Json.parse(jsonString)
+
+    // Obtener el array de "marcadores"
+    val markersJson = (json \"marcadores\").get
+
+    // Convertir el JSON en una lista de objetos Marker
+    val markers = markersJson.as[List[Marker]]
+
+    // Imprimir la información de cada marcador
+    for (marker <- markers) {
+      println("Ciudad: " + marker.city)
+      println("Latitud: " + marker.latitude)
+      println("Longitud: " + marker.longitude)
+      println("Descripción: " + marker.description)
+      println()
+    }
+  }
+}
